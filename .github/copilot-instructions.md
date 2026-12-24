@@ -22,3 +22,11 @@ benchmarks and shared-library tests. Compose files provide standalone and replic
 - Treat flushes, key deletion and volume removal as destructive operations requiring explicit
   approval.
 - Preserve `UserSecretsId`; it identifies the local secret store and is not a credential.
+
+## Package Holds
+
+- Keep `CasCap.Common.Extensions`, `CasCap.Common.Serialization.Json` and
+  `CasCap.Common.Serialization.MessagePack` at `4.14.2`. The available `5.3.0` release is a major
+  upgrade whose compatibility with this playground's service and serialization contracts has not
+  been evaluated. Reassess it in a dedicated `5.x` migration after reviewing the package changes and
+  validating all consumers.

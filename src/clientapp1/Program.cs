@@ -1,1 +1,3 @@
-return CasCap.Configuration.Startup.Start();
+using CasCap.Hosting;
+
+return await RedisSubscriberHost.RunAsync(args, typeof(Program).Assembly);
