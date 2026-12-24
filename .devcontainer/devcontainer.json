@@ -1,6 +1,6 @@
 {
   "name": "Redis .NET",
-  "image": "mcr.microsoft.com/devcontainers/dotnet:2-10.0-noble",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:2-11.0-resolute",
   "features": {
     "ghcr.io/devcontainers-extra/features/pre-commit:2": {},
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},

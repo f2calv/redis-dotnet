@@ -13,7 +13,7 @@
 # Pinned to $BUILDPLATFORM and CROSS-COMPILES to $TARGETPLATFORM; emulating the
 # target under QEMU instead is often an order of magnitude slower.
 # ------------------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0-resolute AS build
 WORKDIR /src
 
 ARG APP_NAME=webapp
@@ -65,11 +65,11 @@ EOF
 # No --platform override here, so buildx resolves the base image for
 # $TARGETPLATFORM and the resulting image is genuinely native to the target.
 #
-# Alternatives, smallest to largest: aspnet:10.0-noble-chiseled (used here: no shell,
+# Alternatives, smallest to largest: aspnet:11.0-resolute-chiseled (used here: no shell,
 # no package manager, non-root), aspnet:10.0-alpine (musl, no tzdata by default) and
 # aspnet:10.0 (full Ubuntu). Nothing here needs a shell or an apt package.
 # ------------------------------------------------------------------------------
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled AS final
 WORKDIR /app
 COPY --link --from=build /out .
 

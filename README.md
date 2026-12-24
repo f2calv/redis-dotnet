@@ -2,7 +2,7 @@
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=f2calv_redis-dotnet&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=f2calv_redis-dotnet)
 
-A .NET 10 playground for Redis clients, hosted services, web applications, serialization,
+A .NET 11 playground for Redis clients, hosted services, web applications, serialization,
 benchmarks and tests.
 
 ## Projects
@@ -18,7 +18,7 @@ benchmarks and tests.
 
 ## Prerequisites
 
-- A .NET 10 SDK
+- A .NET 11 SDK
 - Docker with Compose, when running local Redis services
 
 ## Run locally

@@ -1,30 +1,7 @@
 using CasCap;
-using Serilog;
 
-Log.Logger = new LoggerConfiguration()
-    .Enrich.FromLogContext()
-    .WriteTo.Console()
-    .CreateLogger();
+return await AppHost.RunAsync(args, typeof(Program).Assembly);
 
-var result = 0;
-try
+public partial class Program
 {
-    Log.Information("Starting {AppName}", AppDomain.CurrentDomain.FriendlyName);
-    Host.CreateDefaultBuilder(args)
-        .ConfigureWebHostDefaults(webBuilder =>
-        {
-            webBuilder.UseStartup<Startup>();
-        })
-        .UseSerilog()
-        .Build().Run();
 }
-catch (Exception ex)
-{
-    Log.Fatal(ex, "{AppName} terminated unexpectedly", AppDomain.CurrentDomain.FriendlyName);
-    result = 1;
-}
-finally
-{
-    await Log.CloseAndFlushAsync();
-}
-return result;
