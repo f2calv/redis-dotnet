@@ -1,7 +1,8 @@
-using System.Reflection;
+using CasCap.Hosting;
 using CasCap.Services;
 using Microsoft.OpenApi;
 using Serilog;
+using System.Reflection;
 
 namespace CasCap;
 
@@ -12,16 +13,9 @@ public static class AppHost
     /// <param name="args">Command-line arguments.</param>
     /// <param name="entryAssembly">Assembly that owns this application host.</param>
     /// <returns>Zero after normal shutdown; otherwise, one.</returns>
-    public static async Task<int> RunAsync(string[] args, Assembly entryAssembly)
-    {
-        Log.Logger = new LoggerConfiguration()
-            .Enrich.FromLogContext()
-            .WriteTo.Console()
-            .CreateLogger();
-
-        try
+    public static Task<int> RunAsync(string[] args, Assembly entryAssembly) =>
+        AppHostLifecycle.RunAsync(entryAssembly, async () =>
         {
-            Log.Information("Starting {AppName}", entryAssembly.GetName().Name);
             var builder = WebApplication.CreateBuilder(new WebApplicationOptions
             {
                 Args = args,
@@ -49,16 +43,5 @@ public static class AppHost
             app.MapControllers();
 
             await app.RunAsync();
-            return 0;
-        }
-        catch (Exception exception)
-        {
-            Log.Fatal(exception, "{AppName} terminated unexpectedly", entryAssembly.GetName().Name);
-            return 1;
-        }
-        finally
-        {
-            await Log.CloseAndFlushAsync();
-        }
-    }
+        });
 }
